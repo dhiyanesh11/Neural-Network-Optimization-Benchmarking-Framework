@@ -58,6 +58,19 @@ Install the `dashboard` extra for Streamlit. Set `NNBENCH_DB` to point the dashb
 
 The recommender filters stored runs by latency, size, and accuracy constraints and ranks feasible optimizations by accuracy, then latency and size. It excludes baseline runs unless `--include-baseline` is passed.
 
+## Evidence and benchmark limits
+
+The [final report](docs/final-report.md) records the validation environment, test scope, and one synthetic smoke run. It reports 43 passing tests, 85.11% statement coverage, and CI checks that run an offline synthetic experiment. The report also records a successful CPU image build and dashboard health check.
+
+The demo uses generated CIFAR-shaped inputs and labels; it does not measure a trained model's real-world quality. In the recorded smoke run, the baseline and 25% unstructured-pruning variant both had 0.125 accuracy and 9.17 MB serialized size; mean latency was 4.15 ms and 5.02 ms respectively. This is a short, five-repetition CPU smoke run, not evidence that pruning improves speed or accuracy. Run the demo locally to create machine-specific results:
+
+```powershell
+nnbench run experiment=demo --synthetic
+nnbench report --out reports
+```
+
+Meaningful model-quality claims require trained or pretrained checkpoints and real datasets. Compare runs on the same host and data, and report the backend, device, warm-up, repetitions, batch size, and evaluation split. The documented runtime paths are PyTorch and ONNX Runtime; the repository does not currently document a TensorRT backend.
+
 ## Containers
 
 ```powershell
